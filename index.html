@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="A digital lily for you ✳">
+<meta property="og:description" content="Open to watch your flowers bloom.">
+<meta property="og:image" content="preview.png">
+<title>LILY.EXE — Digital flower terminal</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M14 0h4v10h-4zM14 22h4v10h-4zM0 14h10v4H0zM22 14h10v4H22z"/><path id="diag" d="M3 3h5v3h3v3h2v4H9v-2H6V8H3z"/><use href="#diag" transform="rotate(90 16 16)"/><use href="#diag" transform="rotate(180 16 16)"/><use href="#diag" transform="rotate(270 16 16)"/><path d="M13 13h6v6h-6z"/></svg>LILY<span>.EXE</span></div><small>v1.0</small><div class="space"></div><button id="sound"><i class="bars">▂▅▇▃▆</i> SOUND OFF</button><button id="help">[ ? ]</button></header>
+<main>
+<section id="monitor">
+<div class="grid"></div>
+<canvas id="scene" aria-label="Animated lily bouquet"></canvas>
+<div class="top"><span><b>●</b> LIVE_RENDER</span><span id="spec">FIG. 01 / STARGAZER</span></div>
+<div class="ticks"></div><div class="ticks right"></div>
+<div class="bottom"><button id="replay">↻ REPLAY</button><button id="expand" aria-label="Full screen preview"><svg viewBox="0 0 20 20" width="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button></div>
+<i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
+</section>
+<aside>
+<nav><button id="design" class="active"><svg viewBox="0 0 20 18"><path d="M1 5H6M10 5H19M1 13H11M15 13H19M6 3H10V7H6ZM11 11H15V15H11Z"/></svg>FLOWER</button><button id="message"><svg viewBox="0 0 20 18"><path d="M1 2H19V16H1ZM1 3L10 10L19 3"/></svg>MESSAGE</button></nav>
+<div id="options">
+<div><label><em>01</em>LILY TYPE</label><div id="types"></div></div>
+<div><label><em>02</em>PETAL COLOR <output id="hex"></output></label><div id="colors"><label class="picker" title="Custom color">+<input type="color" id="custom" aria-label="Custom color"></label></div></div>
+<div class="row"><label><em>03</em>FLOWERS</label><div class="step"><button id="minus" aria-label="Remove flower">−</button><output id="count"></output><button id="plus" aria-label="Add flower">+</button></div></div>
+<div><label for="glow"><em>04</em>GLOW INTENSITY <output id="value"></output></label><input type="range" id="glow" value="70" aria-label="Glow intensity"></div>
+<div class="row"><label><em>05</em>PARTICLES</label><button id="particles"></button></div>
+</div>
+<div id="note" hidden>
+<label><em>TO</em>RECIPIENT<input id="recipient" maxlength="40" placeholder="Their name"></label>
+<label><em>TXT</em>YOUR MESSAGE <output id="chars">0/220</output><textarea maxlength="220" id="body" placeholder="Something just for them…"></textarea></label>
+<label><em>BY</em>SENDER<input id="sender" maxlength="40" placeholder="Your name"></label>
+<button id="preview">▷ PREVIEW DELIVERY</button>
+</div>
+<div class="actions"><button id="generate"><svg viewBox="0 0 24 24"><path d="M10 14L14 10M8 11L5 14A4 4 0 0 0 11 20L14 17M10 7L13 4A4 4 0 0 1 19 10L16 13"/></svg>GENERATE LINK <span>↗</span></button><button id="random" title="Randomize flower" aria-label="Randomize flower"><svg viewBox="0 0 24 24"><path d="M2 6H6C11 6 13 18 18 18H22M18 14L22 18L18 22M2 18H6L10 14M14 10L18 6H22M18 2L22 6L18 10"/></svg></button></div>
+</aside>
+<article hidden><h1></h1><p></p><strong></strong><button id="create">MAKE YOUR OWN ↗</button></article>
+</main>
+<footer><span>SYS_STATUS: <b>ONLINE</b> <i>█</i></span><span class="space"></span><span id="progress"></span><div class="barcode"></div></footer>
+<dialog><button id="close" aria-label="Close">×</button><h2></h2><p></p><div id="sharing"><input readonly aria-label="Flower link" id="url"><button id="copy">COPY LINK</button><button id="view">PREVIEW ↗</button></div></dialog>
+<script defer src="flower.js"></script><script defer src="app.js"></script>
+</html>
+
